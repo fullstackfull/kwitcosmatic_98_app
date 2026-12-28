@@ -1,0 +1,114 @@
+{
+  "project_info": {
+    "project_number": "677098361382",
+    "project_id": "kw-cosmetics",
+    "storage_bucket": "kw-cosmetics.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677098361382:android:3e29a2065c6150c0bb0ce7",
+        "android_client_info": {
+          "package_name": "com.kuwaitcosmetics.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "677098361382-bol1grc6ed8j9r1ove5u20t869rri5tq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuwaitcosmetics.app",
+            "certificate_hash": "81ea9c7da9be37a401140286c1fc6093deb248db"
+          }
+        },
+        {
+          "client_id": "677098361382-g81g93ebvndbedjjhouil3hkarcsbvtd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuwaitcosmetics.app",
+            "certificate_hash": "d0262252a4bc59e0afe3787fbf12d858d4cc5d53"
+          }
+        },
+        {
+          "client_id": "677098361382-gg24dfjmunboa8gh8hbnlot3kdqogeub.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuwaitcosmetics.app",
+            "certificate_hash": "2b995e3768f1f594c3029204602ee3cfa6115559"
+          }
+        },
+        {
+          "client_id": "677098361382-nvcjj1klgk1hjgeqc9kqd10ddhdn8oi2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuwaitcosmetics.app",
+            "certificate_hash": "b2c67f39b509906d0228d9d0cb41de8bd8ff10eb"
+          }
+        },
+        {
+          "client_id": "677098361382-mp8ht9q7tpat523o7enc06976qpcpru3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDc9xYCYYbtUWfCzTD5Z_0-GgAtVMSi0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "677098361382-mp8ht9q7tpat523o7enc06976qpcpru3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "677098361382-h5ub9dchlae347hpivdrke650kkdr811.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.kuwaitcosmetics.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677098361382:android:e5658e030403686cbb0ce7",
+        "android_client_info": {
+          "package_name": "com.kuwaitcosmetics.seller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "677098361382-mp8ht9q7tpat523o7enc06976qpcpru3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDc9xYCYYbtUWfCzTD5Z_0-GgAtVMSi0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "677098361382-mp8ht9q7tpat523o7enc06976qpcpru3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "677098361382-h5ub9dchlae347hpivdrke650kkdr811.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.kuwaitcosmetics.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
