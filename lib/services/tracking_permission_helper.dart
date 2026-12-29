@@ -1,4 +1,5 @@
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
+import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:flutter/foundation.dart';
 
 /// مساعد للحصول على إذن التتبع على iOS 14.5+
@@ -17,18 +18,27 @@ class TrackingPermissionHelper {
         print('[TRACKING_PERMISSION] Current status: $status');
       }
 
+      TrackingStatus finalStatus = status;
       if (status == TrackingStatus.notDetermined) {
         // طلب الإذن
-        final newStatus = await AppTrackingTransparency.requestTrackingAuthorization();
+        finalStatus = await AppTrackingTransparency.requestTrackingAuthorization();
 
         if (kDebugMode) {
-          print('[TRACKING_PERMISSION] New status: $newStatus');
+          print('[TRACKING_PERMISSION] New status: $finalStatus');
         }
-
-        return newStatus;
       }
 
-      return status;
+      // تفعيل تتبع الإعلانات لميتا إذا وافق المستخدم (iOS 14.5+)
+      if (finalStatus == TrackingStatus.authorized) {
+        await FacebookAppEvents().setAdvertiserTracking(enabled: true);
+        if (kDebugMode) {
+          print('[TRACKING_PERMISSION] Meta AdvertiserTrackingEnabled: true');
+        }
+      } else {
+        await FacebookAppEvents().setAdvertiserTracking(enabled: false);
+      }
+
+      return finalStatus;
     } catch (e) {
       if (kDebugMode) {
         print('[TRACKING_PERMISSION] Error: $e');

@@ -11,14 +11,12 @@ class GoogleSignInController with ChangeNotifier {
   String? accessToken;
   String errorMessage = '';
 
-  // GoogleSignInController() {
-  //   _initialize();
-  // }
   late final Future<void> _initFuture;
 
   GoogleSignInController() {
     _initFuture = _initialize();
   }
+
   Future<void> _initialize() async {
     // Initialize Google Sign-In
     await _googleSignIn.initialize(
@@ -60,6 +58,7 @@ class GoogleSignInController with ChangeNotifier {
     try {
       errorMessage = '';
       await _initFuture;
+
       final completer = Completer<void>();
 
       // Temporary subscription to wait for event
