@@ -1,0 +1,200 @@
+{
+    "what_this_is": "The brand of this shop, written once. The website, the two panels, the letters and the papers are drawn from it by scripts/brand/apply.php; the two apps by the same tool in their own repositories. Change it here and run the tool.",
+    "key": "kwit",
+    "name": {
+        "ar": "صيدلية الكويت",
+        "en": "Pharmacy KW",
+        "short": "KW"
+    },
+    "domain": "pharmacykw.com",
+    "colours": {
+        "purple": "#8E22CC",
+        "vivid": "#A200FF",
+        "butterfly": "#7B3FD4",
+        "azure": "#2488E5",
+        "sky": "#26A9F2",
+        "orchid": "#BA48E4",
+        "white": "#FFFFFF"
+    },
+    "fonts": {
+        "ar": {
+            "name": "Rubik",
+            "in_arabic": "روبيك",
+            "id": "rubik",
+            "file": "rubik",
+            "static": "Rubik",
+            "stand_in": "104%",
+            "measure": {
+                "size-adjust": "98%",
+                "ascent-override": "71.8%",
+                "descent-override": "30.2%",
+                "line-gap-override": "20.4%"
+            }
+        },
+        "en": {
+            "name": "Figtree",
+            "in_arabic": "فيغتري",
+            "id": "figtree",
+            "file": "figtree",
+            "stand_in": "98%"
+        }
+    },
+    "logos": {
+        "on_light": {
+            "file": "logo/on-light.svg",
+            "picture": "logo/on-light.png",
+            "width": 200,
+            "height": 121.73
+        },
+        "on_dark": {
+            "file": "logo/on-dark.svg",
+            "picture": "logo/on-dark.png",
+            "width": 230,
+            "height": 151.72
+        },
+        "sign_on_light": {
+            "file": "logo/sign-on-light.svg",
+            "picture": "logo/sign-on-light.png",
+            "width": 80,
+            "height": 54.97
+        },
+        "sign_on_dark": {
+            "file": "logo/sign-on-dark.svg",
+            "width": 163.77,
+            "height": 113.87
+        }
+    },
+    "header": {
+        "use": "logo",
+        "height": 72
+    },
+    "least": {
+        "logo": null,
+        "sign": null
+    },
+    "launch": {
+        "ground": "#F4F8FE"
+    },
+    "roles": {
+        "light": {
+            "primary": "#8E22CC",
+            "on_primary": "#FFFFFF",
+            "accent": "#C465EA",
+            "on_accent": "#0D1330",
+            "background": "#F4F8FE",
+            "surface": "#FFFFFF",
+            "surface_alt": "#E6F0FC",
+            "text": "#141336",
+            "muted_text": "#525A7D",
+            "border": "#D1DEF2",
+            "highlight": "#26A9F2",
+            "success": "#0B6A54",
+            "warning": "#855000",
+            "error": "#B21F4B",
+            "glass_tint": "#FFFFFF"
+        },
+        "dark": {
+            "primary": "#D3A6F6",
+            "on_primary": "#260640",
+            "accent": "#D58AF2",
+            "on_accent": "#0A0F26",
+            "background": "#0A0F26",
+            "surface": "#141B3D",
+            "surface_alt": "#212B5A",
+            "text": "#F4F8FE",
+            "muted_text": "#AEB9DC",
+            "border": "#384479",
+            "highlight": "#6CC8F8",
+            "success": "#7AD2BB",
+            "warning": "#F2C168",
+            "error": "#FFAFC2",
+            "glass_tint": "#10163A"
+        }
+    },
+    "charts": {
+        "day": [
+            "#8E22CC",
+            "#2488E5",
+            "#D9559B",
+            "#B5830F",
+            "#16927A",
+            "#C4532F"
+        ],
+        "night": [
+            "#A252DC",
+            "#479DFE",
+            "#C370AB",
+            "#BE902F",
+            "#3BAE9E",
+            "#CB6E57"
+        ]
+    },
+    "families": {
+        "leaf": {
+            "row": [
+                "#0A0F26",
+                "#122660",
+                "#3E2AA0",
+                "#8E22CC",
+                "#C58AEA",
+                "#E8E2FB",
+                "#F4F8FE"
+            ]
+        },
+        "sand": {
+            "row": [
+                "#2B0A3D",
+                "#6A1F8C",
+                "#A63BCF",
+                "#C465EA",
+                "#E3B4F7",
+                "#F7E9FD"
+            ]
+        },
+        "paper": {
+            "row": [
+                "#B5C3DE",
+                "#D1DEF2",
+                "#E6F0FC",
+                "#F4F8FE",
+                "#FFFFFF"
+            ]
+        },
+        "bloom": {
+            "row": [
+                "#08223F",
+                "#12508A",
+                "#2488E5",
+                "#6CC8F8",
+                "#DDF1FD"
+            ]
+        },
+        "mark": {
+            "row": [
+                "#06291F",
+                "#0B6A54",
+                "#1E9A7C",
+                "#7AD2BB",
+                "#D9F2EB"
+            ]
+        },
+        "warn": {
+            "row": [
+                "#2E1C05",
+                "#764506",
+                "#B5791F",
+                "#EDB13C",
+                "#FBEBC9"
+            ]
+        },
+        "loss": {
+            "row": [
+                "#3D0A1C",
+                "#921A40",
+                "#C43660",
+                "#F49DB6",
+                "#FCE1E9"
+            ]
+        }
+    }
+}
