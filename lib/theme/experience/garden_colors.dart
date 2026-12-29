@@ -9,34 +9,34 @@ import 'package:syriapharmacy/theme/experience/experience_contract.dart';
 /// they chose it.
 abstract final class GardenPalette {
   static const Map<String, String> _day = {
-    'on_accent': '#0A2A1E',
-    'background': '#E5EDE3',
-    'surface': '#FBFDF9',
-    'surface_alt': '#DCE6DA',
-    'text': '#06291B',
-    'muted_text': '#415C50',
-    'border': '#D0DCD0',
-    'highlight': '#E3C294',
-    'success': '#0B6348',
+    'on_accent': '#14224D',
+    'background': '#E8E1FD',
+    'surface': '#F3F9FD',
+    'surface_alt': '#E8E3FB',
+    'text': '#10204F',
+    'muted_text': '#644B84',
+    'border': '#DCD6EB',
+    'highlight': '#E2B3F6',
+    'success': '#0B634E',
     'warning': '#764506',
-    'error': '#8B2844',
-    'glass_tint': '#FDFEFC',
+    'error': '#921A3F',
+    'glass_tint': '#F5F7FF',
   };
 
   static const Map<String, String> _night = {
-    'primary': '#ECD0A6',
-    'on_primary': '#0A2A1E',
-    'on_accent': '#0A2A1E',
-    'background': '#04140E',
-    'surface': '#0B271C',
-    'surface_alt': '#183F2F',
-    'muted_text': '#9DB4A5',
-    'border': '#213D31',
-    'highlight': '#E3C294',
-    'success': '#63DCAF',
-    'warning': '#ECD0A6',
-    'error': '#F4AEBB',
-    'glass_tint': '#103426',
+    'primary': '#EBC8FA',
+    'on_primary': '#14224D',
+    'on_accent': '#14224D',
+    'background': '#0B0F27',
+    'surface': '#132046',
+    'surface_alt': '#2F2F75',
+    'muted_text': '#B9A8CC',
+    'border': '#303266',
+    'highlight': '#E2B3F6',
+    'success': '#04E0BC',
+    'warning': '#F5CF8B',
+    'error': '#F7ACC1',
+    'glass_tint': '#102660',
   };
 
   /// Whether the merchant left [role] as the contract has it.
@@ -82,6 +82,8 @@ class GardenColors {
     required this.good,
     required this.goodBright,
     required this.goodFill,
+    required this.leaf,
+    required this.leafBright,
     required this.back,
     required this.backFill,
     required this.warningFill,
@@ -123,6 +125,12 @@ class GardenColors {
                   .withValues(alpha: .24)
               : Color.lerp(palette.primary, Colors.white, .65)!
                   .withValues(alpha: .6),
+      leaf: isUsual('primary')
+          ? null
+          : isDark
+              ? palette.primary
+              : Color.lerp(palette.primary, Colors.white, .3),
+      leafBright: isUsual('primary') ? null : palette.primary,
       pane: isUsual('surface')
           ? null
           : [
@@ -184,6 +192,11 @@ class GardenColors {
   final Color goodBright;
   final Color goodFill;
 
+  /// The living colour of the shop, in which its stages are lit and what grows on them is drawn. It says nothing: what arrived or was
+  /// saved is [good].
+  final Color leaf;
+  final Color leafBright;
+
   /// What went back, failed or was called off, and nothing else: a rose and never an alarm.
   final Color back;
   final Color backFill;
@@ -210,92 +223,96 @@ class GardenColors {
   static const LinearGradient _sandLamp = LinearGradient(
     begin: _lampFrom,
     end: _lampTo,
-    colors: [Color(0xFFF8E8CC), Color(0xFFE3C294), Color(0xFFC9A77E)],
+    colors: [Color(0xFFF7E8FD), Color(0xFFE2B3F6), Color(0xFFD693F2)],
     stops: [0, .46, 1],
   );
 
   static const GardenColors _day = GardenColors._(
-    ground: [Color(0xFFEFF3E9), Color(0xFFE4ECE2), Color(0xFFD9E6DB)],
-    lightAbove: Color(0xE6FCE4BA),
-    lightBelow: Color(0xB8AACFB9),
-    pane: [Color(0xF0FFFFFF), Color(0xD1F9FCF7), Color(0xC7F2F8F1)],
-    paneOver: Color(0xFFFDFEFC),
+    ground: [Color(0xFFF4F8FD), Color(0xFFEAE2FC), Color(0xFFE9E2FC)],
+    lightAbove: Color(0xE6F5E0FE),
+    lightBelow: Color(0xB8D3BDEF),
+    pane: [Color(0xF0FFFFFF), Color(0xD1F5F9FE), Color(0xC7F4F7FD)],
+    paneOver: Color(0xFFF5F7FF),
     edgeLit: Color(0xFFFFFFFF),
     edge: Color(0xE6FFFFFF),
-    line: Color(0x1C063522),
-    strongLine: Color(0x38063522),
-    fill: Color(0x0E063522),
-    strongFill: Color(0x1A063522),
-    shade: Color(0x6B124630),
-    secondInk: Color(0xFF2C4A3E),
-    sand: Color(0xFFA8702F),
-    sandBright: Color(0xFF8F5D20),
-    sandText: Color(0xFF764506),
-    before: Color(0xFFA28453),
-    rest: Color(0xFF6F8B7A),
-    good: Color(0xFF0F7A5A),
-    goodBright: Color(0xFF0A5C43),
-    goodFill: Color(0xFFD9ECDF),
-    back: Color(0xFFB03F5C),
-    backFill: Color(0xFFF5E0E4),
-    warningFill: Color(0xFFF7E6CB),
+    line: Color(0x1C132662),
+    strongLine: Color(0x38132662),
+    fill: Color(0x0E132662),
+    strongFill: Color(0x1A132662),
+    shade: Color(0x6B3E2A9F),
+    secondInk: Color(0xFF443C79),
+    sand: Color(0xFFB34EDB),
+    sandBright: Color(0xFF9C39C0),
+    sandText: Color(0xFF7B279F),
+    before: Color(0xFFB86ACC),
+    rest: Color(0xFF917CA7),
+    good: Color(0xFF117961),
+    goodBright: Color(0xFF0D5B48),
+    goodFill: Color(0xFFD9F2EB),
+    leaf: Color(0xFF983DD2),
+    leafBright: Color(0xFF6A2AB7),
+    back: Color(0xFFBB315A),
+    backFill: Color(0xFFFCE1E9),
+    warningFill: Color(0xFFFBEBC9),
     lamp: LinearGradient(
       begin: _lampFrom,
       end: _lampTo,
-      colors: [Color(0xFF11704E), Color(0xFF08553A), Color(0xFF053522)],
+      colors: [Color(0xFF9128D3), Color(0xFF5829B2), Color(0xFF13265E)],
       stops: [0, .48, 1],
     ),
-    lampInk: Color(0xFFF7F4EA),
-    lampGlow: Color(0x57086245),
+    lampInk: Color(0xFFE8EFFE),
+    lampGlow: Color(0x577725C4),
     lampCard: _sandLamp,
-    lampCardInk: Color(0xFF0A2A1E),
+    lampCardInk: Color(0xFF14224D),
     heat: [
-      Color(0x0D063522), Color(0xFFD3E6DA), Color(0xFFA5CDB8), //
-      Color(0xFF5FA98A), Color(0xFF1F7D5C), Color(0xFF074A32),
+      Color(0x0D132662), Color(0xFFE7E2FB), Color(0xFFD3BAEE), //
+      Color(0xFFBF81E7), Color(0xFF9847D1), Color(0xFF3F2AA0),
     ],
     chart: [
-      Color(0xFF0F7A5A), Color(0xFFBD8436), Color(0xFFB8506A), //
-      Color(0xFF2F7DB0), Color(0xFF6E7F1F), Color(0xFF7F5FB0),
+      Color(0xFF8E22CC), Color(0xFF2488E5), Color(0xFFD9559B), //
+      Color(0xFFB5830F), Color(0xFF16927A), Color(0xFFC4532F),
     ],
   );
 
   static const GardenColors _night = GardenColors._(
-    ground: [Color(0xFF051911), Color(0xFF03110B), Color(0xFF061C14)],
-    lightAbove: Color(0x24C9A77E),
-    lightBelow: Color(0x381F7A55),
-    pane: [Color(0x5C225842), Color(0x750E3123), Color(0x8F092419)],
-    paneOver: Color(0xFF0C2B1F),
-    edgeLit: Color(0xB3FAE2BA),
-    edge: Color(0x2BC8E2D2),
-    line: Color(0x1FC7DDCF),
-    strongLine: Color(0x3DC7DDCF),
-    fill: Color(0x12C7E2D2),
-    strongFill: Color(0x24C7E2D2),
+    ground: [Color(0xFF0B1026), Color(0xFF0B0F26), Color(0xFF0E1634)],
+    lightAbove: Color(0x24D693F2),
+    lightBelow: Color(0x389541D4),
+    pane: [Color(0x5C5F36A2), Color(0x75132760), Color(0x8F111D42)],
+    paneOver: Color(0xFF15234D),
+    edgeLit: Color(0xB3F5DDFF),
+    edge: Color(0x2BE3D6FA),
+    line: Color(0x1FDFD3F1),
+    strongLine: Color(0x3DDFD3F1),
+    fill: Color(0x12E4D5FA),
+    strongFill: Color(0x24E4D5FA),
     shade: Color(0xD9000000),
-    secondInk: Color(0xFFCBD8CD),
-    sand: Color(0xFFDFBD8D),
-    sandBright: Color(0xFFF7E6C9),
-    sandText: Color(0xFFECD0A6),
-    before: Color(0xFF9A8058),
-    rest: Color(0xFF5F8572),
-    good: Color(0xFF3CC796),
-    goodBright: Color(0xFF9AF0CC),
-    goodFill: Color(0xFF11422F),
-    back: Color(0xFFEE9AAB),
-    backFill: Color(0xFF43262D),
-    warningFill: Color(0xFF3B3A21),
+    secondInk: Color(0xFFD8D1E7),
+    sand: Color(0xFFE2B4F6),
+    sandBright: Color(0xFFF6E9FD),
+    sandText: Color(0xFFEBC8FA),
+    before: Color(0xFFAB6CBC),
+    rest: Color(0xFF8F70AA),
+    good: Color(0xFF1BC7A5),
+    goodBright: Color(0xFF9AEFDC),
+    goodFill: Color(0xFF134134),
+    leaf: Color(0xFFD499FD),
+    leafBright: Color(0xFFE8D8FF),
+    back: Color(0xFFF49DB5),
+    backFill: Color(0xFF5B1029),
+    warningFill: Color(0xFF223767),
     lamp: _sandLamp,
-    lampInk: Color(0xFF0A2A1E),
-    lampGlow: Color(0x57E3C294),
+    lampInk: Color(0xFF14224D),
+    lampGlow: Color(0x57E2B3F6),
     lampCard: _sandLamp,
-    lampCardInk: Color(0xFF0A2A1E),
+    lampCardInk: Color(0xFF14224D),
     heat: [
-      Color(0x0EC7E2D2), Color(0xFF14432F), Color(0xFF1A6146), //
-      Color(0xFF249270), Color(0xFF4FD0A0), Color(0xFFB5F7DC),
+      Color(0x0EE4D5FA), Color(0xFF332E86), Color(0xFF742FBA), //
+      Color(0xFFAC60DA), Color(0xFFD7A7FF), Color(0xFFE9E2FD),
     ],
     chart: [
-      Color(0xFF2AA981), Color(0xFFC98A35), Color(0xFFB94F74), //
-      Color(0xFF4D9BD3), Color(0xFF859A2E), Color(0xFF9C7FD6),
+      Color(0xFFA252DC), Color(0xFF479DFE), Color(0xFFC370AB), //
+      Color(0xFFBE902F), Color(0xFF3BAE9E), Color(0xFFCB6E57),
     ],
   );
 
@@ -324,6 +341,8 @@ class GardenColors {
     List<Color>? ground,
     Color? lightAbove,
     Color? lightBelow,
+    Color? leaf,
+    Color? leafBright,
     List<Color>? pane,
     Color? paneOver,
     Color? sand,
@@ -357,6 +376,8 @@ class GardenColors {
         good: good,
         goodBright: goodBright,
         goodFill: goodFill,
+        leaf: leaf ?? this.leaf,
+        leafBright: leafBright ?? this.leafBright,
         back: back,
         backFill: backFill,
         warningFill: warningFill,

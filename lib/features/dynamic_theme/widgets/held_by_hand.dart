@@ -92,8 +92,8 @@ class _Button extends StatelessWidget {
   final bool isOnPicture;
   final VoidCallback onTap;
 
-  static const Color _ivory = Color(0xFFFFFDF7);
-  static const Color _night = Color(0x9904231A);
+  static const Color _ivory = Color(0xFFF2F9FC);
+  static const Color _night = Color(0x99121B42);
 
   @override
   Widget build(BuildContext context) {

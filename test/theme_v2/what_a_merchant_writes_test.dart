@@ -40,8 +40,8 @@ void main() {
 
     testWidgets('is read on the colour it stands on', (tester) async {
       for (final (colour, ink) in const [
-        ('#053522', Colors.white),
-        ('#F3D9DC', Color(0xFF14221B)),
+        ('#8E22CC', Colors.white),
+        ('#F3D9DC', Color(0xFF161E34)),
       ]) {
         await draw(
             tester,
