@@ -19,28 +19,24 @@ class MetaTrackingService {
   DioClient? _dioClient;
   ConfigModel? _configModel;
   bool _initialized = false;
-  
-  // حفظ القيم الحالية من الـ API
-  String? _currentAppId;
-  String? _currentClientToken;
 
   /// هل التتبع مفعّل لهذا الجهاز؟
   bool get isTrackingEnabled {
     if (!enabled) return false;
-    if (_configModel?.metaAppTracking == null) return false;
+    if (_configModel?.metaAppTracking == null) return true;
 
     if (Platform.isAndroid) {
-      return _configModel!.metaAppTracking!.android?.enabled ?? false;
+      return _configModel!.metaAppTracking!.android?.enabled ?? true;
     } else if (Platform.isIOS) {
-      return _configModel!.metaAppTracking!.ios?.enabled ?? false;
+      return _configModel!.metaAppTracking!.ios?.enabled ?? true;
     }
-    return false;
+    return true;
   }
 
   /// هل الحدث مفعّل؟
   bool _isEventEnabled(String eventName) {
     if (!isTrackingEnabled) return false;
-    if (_configModel?.metaAppTracking == null) return false;
+    if (_configModel?.metaAppTracking == null) return true;
 
     MetaAppTrackingEvents? events;
     if (Platform.isAndroid) {
@@ -49,25 +45,25 @@ class MetaTrackingService {
       events = _configModel!.metaAppTracking!.ios?.events;
     }
 
-    if (events == null) return false;
+    if (events == null) return true;
 
     switch (eventName) {
       case 'app_open':
-        return events.appOpen ?? false;
+        return events.appOpen ?? true;
       case 'complete_registration':
-        return events.completeRegistration ?? false;
+        return events.completeRegistration ?? true;
       case 'search':
-        return events.search ?? false;
+        return events.search ?? true;
       case 'view_content':
-        return events.viewContent ?? false;
+        return events.viewContent ?? true;
       case 'add_to_cart':
-        return events.addToCart ?? false;
+        return events.addToCart ?? true;
       case 'initiate_checkout':
-        return events.initiateCheckout ?? false;
+        return events.initiateCheckout ?? true;
       case 'purchase':
-        return events.purchase ?? false;
+        return events.purchase ?? true;
       default:
-        return false;
+        return true;
     }
   }
 
@@ -82,11 +78,11 @@ class MetaTrackingService {
       debugPrint('🔍 Facebook App Events initialized');
       debugPrint('📱 Platform: ${Platform.operatingSystem}');
       debugPrint('📱 Package Name: ${Platform.isAndroid ? "Android" : "iOS"}');
-      
+
       // Facebook App ID يتم قراءته تلقائياً من strings.xml في Android
-      // القيمة الموجودة في strings.xml هي: 2243508703058550
-      debugPrint('📱 Facebook App ID from strings.xml: 2243508703058550');
-      
+      // القيمة الموجودة في strings.xml هي: 906564681991933
+      debugPrint('📱 Facebook App ID from strings.xml: 906564681991933');
+
       // تسجيل حدث فتح التطبيق إذا كان مفعّلاً
       if (_isEventEnabled('app_open')) {
         await _facebookAppEvents.logEvent(
@@ -106,26 +102,9 @@ class MetaTrackingService {
     _configModel = config;
     debugPrint('🔄 MetaTrackingService config updated');
     debugPrint('   Tracking Enabled: $isTrackingEnabled');
-    
-    // طباعة قيم Facebook App ID من الـ Backend
-    if (_configModel?.metaAppTracking != null) {
-      if (Platform.isAndroid && _configModel!.metaAppTracking!.android != null) {
-        _currentAppId = _configModel!.metaAppTracking!.android!.metaAppId;
-        _currentClientToken = _configModel!.metaAppTracking!.android!.clientToken;
-        
-        debugPrint('📱 Android Meta App ID from Backend: $_currentAppId');
-        debugPrint('📱 Android Package Name: ${_configModel!.metaAppTracking!.android!.packageName}');
-        debugPrint('📱 Android Client Token from Backend: $_currentClientToken');
-        
-        // ملاحظة: Facebook App ID في strings.xml يُستخدم فعلياً للـ SDK
-        // القيم من الـ API تُستخدم فقط للتحكم في التفعيل/التعطيل
-        debugPrint('📱 NOTE: Facebook SDK uses App ID from strings.xml: 2243508703058550');
-      } else if (Platform.isIOS && _configModel!.metaAppTracking!.ios != null) {
-        debugPrint('📱 iOS Meta App ID from Backend: ${_configModel!.metaAppTracking!.ios!.metaAppId}');
-        debugPrint('📱 iOS Bundle ID: ${_configModel!.metaAppTracking!.ios!.bundleId}');
-        debugPrint('📱 iOS Client Token from Backend: ${_configModel!.metaAppTracking!.ios!.clientToken}');
-      }
-    }
+
+    // The resolved Meta identifiers are not logged: the client token is a credential, and the rest
+    // only ever accompanied it. Whether tracking is on is logged above, which is the useful part.
   }
 
   /// إرسال حدث إلى الـ Backend API
@@ -167,6 +146,7 @@ class MetaTrackingService {
         name: eventName,
         parameters: parameters,
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: eventName,
@@ -185,7 +165,7 @@ class MetaTrackingService {
 
   /// تسجيل دخول المستخدم
   Future<void> logLogin({required String loginMethod}) async {
-    if (!isTrackingEnabled) return; // Login event doesn't have specific event flag in API
+    if (!isTrackingEnabled) return;
 
     try {
       await _facebookAppEvents.logEvent(
@@ -194,6 +174,7 @@ class MetaTrackingService {
           'fb_login_method': loginMethod,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'login',
@@ -217,6 +198,7 @@ class MetaTrackingService {
           'fb_registration_method': registrationMethod,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'complete_registration',
@@ -240,6 +222,7 @@ class MetaTrackingService {
           'fb_search_string': searchString,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'search',
@@ -273,6 +256,7 @@ class MetaTrackingService {
           'value': price,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'view_content',
@@ -309,7 +293,7 @@ class MetaTrackingService {
         currency: currency,
         price: price,
       );
-      
+
       // Force flush لإرسال البيانات فوراً
       await _facebookAppEvents.flush();
 
@@ -347,6 +331,7 @@ class MetaTrackingService {
           'value': value,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'initiate_checkout',
@@ -381,6 +366,7 @@ class MetaTrackingService {
           'num_items': items.length,
         },
       );
+      await _facebookAppEvents.flush();
 
       await _sendToBackend(
         eventName: 'purchase',
@@ -392,7 +378,7 @@ class MetaTrackingService {
         },
       );
 
-      debugPrint('📊 Meta Event: Purchase ($amount $currency)');
+      if (kDebugMode) debugPrint('📊 Meta Event: Purchase recorded');
     } catch (e) {
       debugPrint('⚠️ Meta purchase error: $e');
     }
