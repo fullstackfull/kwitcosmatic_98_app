@@ -134,31 +134,31 @@ void main() {
     expect(server.kept, 'SYP');
   });
 
-  const iraq = HomeCountry(code: 'IQ', currency: 'IQD');
+  const kuwait = HomeCountry(code: 'KW', currency: 'KWD');
 
   testWidgets('where a customer may choose, what they chose stays',
       (WidgetTester tester) async {
     final server =
-        await openIn(tester, iraq, model: 'multi_currency', kept: 'SYP');
+        await openIn(tester, kuwait, model: 'multi_currency', kept: 'SYP');
     expect(controller.mayChooseCurrency, isTrue);
     expect(controller.myCurrency?.code, 'SYP');
 
     controller.setCurrency(1);
-    expect(controller.myCurrency?.code, 'IQD');
-    expect(server.kept, 'IQD');
+    expect(controller.myCurrency?.code, 'KWD');
+    expect(server.kept, 'KWD');
   });
 
   testWidgets('who chose nothing goes on with what the shop names',
       (WidgetTester tester) async {
-    final server = await openIn(tester, iraq, model: 'multi_currency');
-    expect(controller.myCurrency?.code, 'IQD');
+    final server = await openIn(tester, kuwait, model: 'multi_currency');
+    expect(controller.myCurrency?.code, 'KWD');
     expect(server.kept, isEmpty);
   });
 
   testWidgets('a shop of one currency offers no choice',
       (WidgetTester tester) async {
-    await openIn(tester, iraq, kept: 'SYP');
+    await openIn(tester, kuwait, kept: 'SYP');
     expect(controller.mayChooseCurrency, isFalse);
-    expect(controller.myCurrency?.code, 'IQD');
+    expect(controller.myCurrency?.code, 'KWD');
   });
 }
